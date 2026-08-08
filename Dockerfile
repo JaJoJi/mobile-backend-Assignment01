@@ -5,11 +5,14 @@ FROM node:22 AS build
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY project/package*.json ./
+COPY project/tsconfig*.json ./
 
 RUN npm ci
 
-COPY src ./src
+COPY project/src ./src
+
+RUN npm run build
 
 
 # =========================
@@ -21,12 +24,13 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
-COPY package*.json ./
+COPY project/package*.json ./
+COPY project/tsconfig*.json ./
 
 RUN npm ci --omit=dev
 
-COPY --from=build /app/src ./src
+COPY --from=build /app/dist ./dist
 
 EXPOSE 3000
 
-CMD ["node", "src/server.js"]
+CMD ["node", "dist/main.js"]
