@@ -1,27 +1,26 @@
 import { Injectable } from "@nestjs/common";
-import { Student } from "./entities/student.entity";
+import { StudentEntity } from "./entities/student.entity";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+import { CreateStudentDto } from "./dto/create-student.dto";
 
 @Injectable()
-export class StudentRepository {
-    private students: Student[] = [];
-    private nextId: number = 1;
+export class studentRepository {
+  constructor(
+    @InjectRepository(StudentEntity)
+    private readonly repository: Repository<StudentEntity>,
+  ) {}
 
-    findAll() {
-        return this.students;
-    }
+  findAll() {
+    return this.repository.find();
+  }
 
-    create(data: Omit<Student, 'id'>): Student {
-        const student: Student = {
-            id: this.nextId++,
-            ...data,
-        };
+  findOne(id: number) {
+    return this.repository.findOneBy({ id });
+  }
 
-        this.students.push(student);
-
-        return student;
-    }
-
-    findOne(id: number) {
-        return this.students.find(student => student.id === id);
-    }
+  create(student: CreateStudentDto) {
+    const entity = this.repository.create(student);
+    return this.repository.save(entity);
+  }
 }

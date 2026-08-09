@@ -1,5 +1,16 @@
-export class Student {
-  id!: number;
-  name!: string;
-  email!: string;
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+
+@Entity("students")
+export class StudentEntity {
+    @PrimaryGeneratedColumn()
+    id!: number;
+    
+    @Column()
+    name!: string;
+
+    @Column()
+    email!: string;
+
+    @Column({default: false})
+    verified!: boolean;
 }

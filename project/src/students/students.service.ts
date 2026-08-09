@@ -1,13 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateStudentDto } from './dto/create-student.dto';
 import { UpdateStudentDto } from './dto/update-student.dto';
-import { StudentRepository } from './students.repository';
+import { studentRepository } from './students.repository';
 
 @Injectable()
 export class StudentsService {
   constructor(
     @Inject('STUDENT_REPOSITORY')
-    private readonly studentRepository: StudentRepository
+    private readonly studentRepository: studentRepository
   ) {}
   create(createStudentDto: CreateStudentDto) {
     return this.studentRepository.create(createStudentDto);

@@ -1,20 +1,20 @@
 import { Injectable } from "@nestjs/common";
-import { Student } from "./entities/student.entity";
+import { StudentEntity } from "./entities/student.entity";
 
 @Injectable()
 export class StudentErrorRepository {
-    private students: Student[] = [];
+    private students: StudentEntity[] = [];
     private nextId: number = 1;
 
-    findAll(): Student[] {
+    findAll(): StudentEntity[] {
         throw new Error('Database connection failed');
     }
 
-    create(data: Omit<Student, 'id'>): Student {
+    create(data: Omit<StudentEntity, 'id'>): StudentEntity {
         throw new Error('Database connection failed');
     }
 
-    findOne(id: number): Student | undefined {
+    findOne(id: number): StudentEntity   | undefined {
         throw new Error('Database connection failed');
     }
 }
